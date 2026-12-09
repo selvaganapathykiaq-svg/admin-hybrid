@@ -14,17 +14,18 @@ import utilities.ConfigReader;
  
 public class Hooks {
 	 private WebDriver driver;
-	 @Before
-	    public void setUp() {
 
-	        String browser = ConfigReader.getValue("browser");
+		@Before
+		public void setUp() {
 
-	        driverFactory.initializeBrowser(browser);
+			String browser = System.getProperty("browser", ConfigReader.getValue("browser"));
 
-	        driverFactory.getDriver().get(ConfigReader.getValue("qaurl"));
-	    }
+			String url = System.getProperty("APP_URL", ConfigReader.getValue("qaurl"));
 
-   
+			driverFactory.initializeBrowser(browser);
+			driverFactory.getDriver().get(url);
+		}
+
 	    @After
 		public void tearDown(Scenario scenario) {
 
