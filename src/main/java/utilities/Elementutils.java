@@ -77,6 +77,16 @@ public class Elementutils {
 		return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText();
 	}
 
+//	Getting the value using DOM property
+	public String getDomProperty(By locator, String value) {
+		return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getDomProperty(value);
+	}
+
+//	Getting the current url of the browser
+	public String getCurrenURL() {
+		return driver.getCurrentUrl();
+	}
+
 	// Clear input field
 	public void clear(By locator) {
 		wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).clear();
