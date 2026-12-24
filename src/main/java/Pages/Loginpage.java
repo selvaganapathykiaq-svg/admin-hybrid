@@ -2,6 +2,8 @@ package Pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 import utilities.Elementutils;
 
@@ -10,11 +12,14 @@ public class Loginpage {
 
 	private Elementutils utils;
 
-	private By LoginLogo = By.xpath("//*[@class='login_logo']");
-	private By Username = By.id("user-name");
-	private By Password = By.id("password");
-	private By LoginBtn= By.id("login-button");
-	private By Dashboard=By.xpath("//*[@class='header_secondary_containerr']");
+	private By LoginLogo = By.xpath("//button[.//text()[normalize-space()='Admin']]");
+	private By Username = By.xpath("//input[@placeholder=\"admin@corzaar.com\"]");
+	private By Password = By.xpath("//input[@placeholder=\"Admin@123\"]");
+	private By LoginBtn= By.xpath("//button[.//text()[normalize-space()='Authenticate Super-Admin']]");
+	private By otppage=By.xpath("//p[contains(text(),'A two-factor authentication')]");
+	private By errormsg =By.xpath("//p[text()=\"Login Failed\"]");
+	private By otpfield=By.xpath("//input[@placeholder=\"123456\"]");
+	private By loginAdminButton=By.xpath("//button[text()=\"Authorize Administrative Session\"]");
 
 	public Loginpage( WebDriver driver) {
 			this.utils= new Elementutils(driver);
@@ -33,8 +38,24 @@ public class Loginpage {
 			utils.click(LoginBtn);
 		}
 
-		public boolean IsDashboardDisplayed() {
-			return utils.isDisplayed(Dashboard);
+		public boolean IsOtpPageDisplayed() {
+			return utils.isDisplayed(otppage);
 		}
+	//	@FindBy(xpath = "//button[.//text()[normalize-space()='Merchant']]") public WebElement logo;
+		public void ClickLogo() {
+			utils.click(LoginLogo);
+		}
+		public boolean IsErrorDisplayed() {
+			return utils.isDisplayed(errormsg);
+		}
+		public void validUn() {
+			utils.sendKeys(Username,"kiaqtest@gmail.com");
+			
+		}
+		public void validPw() {
+			utils.sendKeys(Password,"Admin@123");
+			
+		}
+		
 	}
 
